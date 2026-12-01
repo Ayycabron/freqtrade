@@ -152,3 +152,17 @@ Le fichier est créé dans `user_data/strategies/`. Doc : https://www.freqtrade.
 
 Documentation officielle : https://www.freqtrade.io/en/stable/
 Stratégies communautaires : https://github.com/freqtrade/freqtrade-strategies
+
+---
+
+## Validation effectuée dans la session Claude (1er déc. 2026)
+
+| Étape | Résultat |
+|---|---|
+| Installation (`.venv`, dépendances, hyperopt, plot) | OK, `freqtrade 2026.11`, CCXT 4.5.94 |
+| FreqUI | OK, compilé depuis les sources de freqtrade/frequi |
+| Chargement des marchés + bot en dry-run | OK sur Kraken (Binance refuse les IP américaines, d'où Kraken pour le test) |
+| Téléchargement de données | OK, 4 jours de trades Kraken convertis en bougies 5m |
+| Backtest `SampleStrategy` BTC/EUR + ETH/EUR, 5m, 27/11 au 01/12 | 6 trades, 5 gagnants, +2,12 %, drawdown 0,37 % |
+
+Le backtest ne prouve rien sur la stratégie : 4 jours et 6 trades, c'est un test de plomberie, pas une validation. `SampleStrategy` est un exemple pédagogique, pas une stratégie à utiliser en réel.
