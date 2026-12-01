@@ -51,7 +51,42 @@ docker compose up -d
 
 Le `docker-compose.yml` du dépôt expose déjà FreqUI sur le port 8080.
 
-## 2. Activer l'environnement et vérifier
+## 1 bis. Installation sur Windows (sans WSL)
+
+Le script `setup.sh` est pour Linux et macOS. Sur Windows, utilise `setup.ps1` dans **PowerShell**, pas dans `cmd`.
+
+1. Installe Python 3.12 ou 3.13 depuis https://www.python.org/downloads/windows/ en cochant **« Add python.exe to PATH »**.
+2. Ouvre PowerShell dans le dossier cloné :
+
+```powershell
+cd C:\Users\theoh\freqtrade
+```
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+```powershell
+.\setup.ps1
+```
+
+   Quand le script demande quels fichiers de dépendances installer, valide le choix par défaut (tout). Il crée `.venv`, installe les dépendances et FreqUI.
+
+3. À chaque nouvelle session PowerShell, active l'environnement :
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+```powershell
+freqtrade --version
+```
+
+4. Copie `config.json` (téléchargé depuis la conversation) dans `C:\Users\theoh\freqtrade\user_data\`, puis reprends à l'étape 4 ci-dessous. Les commandes `freqtrade ...` sont identiques sur Windows.
+
+Alternative : Docker Desktop pour Windows, puis les commandes `docker compose` de la section 1.
+
+## 2. Activer l'environnement et vérifier (Linux / macOS)
 
 ```bash
 source .venv/bin/activate
